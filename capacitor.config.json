@@ -1,0 +1,8 @@
+{
+  "appId": "com.toeic.wordgame",
+  "appName": "托业单词闯关",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

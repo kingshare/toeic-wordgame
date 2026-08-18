@@ -1,0 +1,55 @@
+{
+  "name": "toeic-wordgame",
+  "version": "1.0.0",
+  "description": "托业英语 - 职场单词闯关游戏（Capacitor 跨端打包工程）",
+  "main": "electron/main.js",
+  "scripts": {
+    "web": "npx cap serve",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:build": "npx cap sync android && cd android && gradlew assembleDebug",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "electron:start": "electron .",
+    "electron:build": "electron-builder --win"
+  },
+  "keywords": [
+    "toeic",
+    "english",
+    "game",
+    "capacitor"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.toeic.wordgame",
+    "productName": "托业单词闯关",
+    "files": [
+      "www/**/*",
+      "electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    }
+  }
+}
